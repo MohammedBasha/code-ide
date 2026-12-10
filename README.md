@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Code IDE – Online SaaS Code Editor
 
-## Getting Started
+A browser-based online code editor inspired by VS Code, allowing users to write, execute, and share code snippets in a clean and intuitive environment.
 
-First, run the development server:
+### Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Online Code Editor:** Write and execute code directly in the browser.
+- **Free & Pro Plans:** Free users can execute JavaScript, while Pro users get access to 9 additional programming languages.
+- **Code Execution:** View execution results, success messages, and error details.
+- **Code Snippets:** Create, share, and explore code snippets.
+- **Search & Filters:** Find snippets by keyword or programming language.
+- **Flexible Views:** Switch between grid and list layouts.
+- **Authentication:** Secure sign-up and login.
+- **Subscription Management:** Upgrade to Pro through Lemon Squeezy.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js
+- React & TypeScript
+- Convex – Real-time database and backend
+- Clerk – Authentication
+- Tailwind CSS – Styling
+- Lemon Squeezy – Subscription payments
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Getting Started
 
-## Learn More
+1. Clone the repository:
 
-To learn more about Next.js, take a look at the following resources:
+    ```bash
+    git clone <repository-url>
+    cd code-ide
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Install dependencies:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    ```bash
+    npm install
+    ```
 
-## Deploy on Vercel
+3. Configure your environment variables in `.env.local`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Start the development server:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    ```bash
+    npm run dev
+    ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+Built with Next.js, Convex, and Clerk.
