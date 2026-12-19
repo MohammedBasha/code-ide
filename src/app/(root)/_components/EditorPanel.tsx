@@ -37,7 +37,9 @@ function EditorPanel() {
     };
 
     const handleEditorChange = (value: string | undefined) => {
-        if (value) localStorage.setItem(`editor-code-${language}`, value);
+        if (value !== undefined) {
+            localStorage.setItem(`editor-code-${language}`, value);
+        }
     };
 
     const handleFontSizeChange = (newSize: number) => {
