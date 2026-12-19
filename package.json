@@ -10,11 +10,16 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^7.12.4",
+    "@monaco-editor/react": "^4.7.0",
     "convex": "^1.31.7",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.94.0",
     "next": "^16.5.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "svix": "^2.11.2"
+    "react-hot-toast": "^2.6.1",
+    "svix": "^2.11.2",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
