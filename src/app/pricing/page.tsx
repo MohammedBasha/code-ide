@@ -110,7 +110,7 @@ async function PricingPage() {
                                         </span>
                                     </div>
                                     <p className="text-gray-400 text-lg">
-                                        Unlock the full potential of CodeCraft
+                                        Unlock the full potential of CodeIDE
                                     </p>
                                 </div>
 

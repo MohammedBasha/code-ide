@@ -3,6 +3,7 @@
 import { useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
 import SnippetLoadingSkeleton from "./_components/SnippetLoadingSkeleton";
@@ -24,6 +25,29 @@ function SnippetDetailPage() {
     });
 
     if (snippet === undefined) return <SnippetLoadingSkeleton />;
+
+    if (snippet === null) {
+        return (
+            <div className="min-h-screen bg-[#0a0a0f]">
+                <NavigationHeader />
+                <main className="max-w-7xl mx-auto px-4 py-12 text-center">
+                    <h1 className="text-2xl font-semibold text-white mb-3">
+                        Snippet not found
+                    </h1>
+                    <p className="text-gray-400 mb-6">
+                        This snippet may have been deleted or the link is
+                        invalid.
+                    </p>
+                    <Link
+                        href="/snippets"
+                        className="text-blue-400 hover:text-blue-300"
+                    >
+                        Browse snippets
+                    </Link>
+                </main>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-[#0a0a0f]">
