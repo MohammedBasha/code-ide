@@ -41,9 +41,7 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
 
         setEditor: (editor: Monaco) => {
             const language = get().language;
-            const savedCode = localStorage.getItem(
-                `editor-code-${language}`,
-            );
+            const savedCode = localStorage.getItem(`editor-code-${language}`);
             editor.setValue(savedCode || LANGUAGE_CONFIG[language].defaultCode);
 
             set({ editor });
@@ -152,9 +150,7 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
 
                 // if we get here, execution was successful
                 const output =
-                    typeof data.run?.output === "string"
-                        ? data.run.output
-                        : "";
+                    typeof data.run?.output === "string" ? data.run.output : "";
 
                 set({
                     output: output.trim(),
@@ -167,12 +163,16 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
                 });
             } catch (error) {
                 console.log("Error running code:", error);
+                const message =
+                    error instanceof Error
+                        ? `Error running code: ${error.message}`
+                        : "Error running code";
                 set({
-                    error: "Error running code",
+                    error: message,
                     executionResult: {
                         code,
                         output: "",
-                        error: "Error running code",
+                        error: message,
                     },
                 });
             } finally {
