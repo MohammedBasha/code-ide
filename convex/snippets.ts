@@ -8,6 +8,26 @@ export const getSnippets = query({
   },
 });
 
+export const getStarredSnippets = query({
+  args: {},
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) return [];
+
+    const stars = await ctx.db
+      .query("stars")
+      .withIndex("by_user_id", (q) => q.eq("userId", identity.subject))
+      .order("desc")
+      .take(100);
+
+    const snippets = await Promise.all(
+      stars.map((star) => ctx.db.get("snippets", star.snippetId)),
+    );
+
+    return snippets.filter((snippet) => snippet !== null);
+  },
+});
+
 export const getSnippetById = query({
   args: { snippetId: v.id("snippets") },
   handler: async (ctx, args) => {
